@@ -229,6 +229,17 @@ if (!Owner->HasAuthority())
 - **소유 클라는 애초에 위치 보정 대상이 아니다** — `if (!AbilityActorInfo->IsLocallyControlled())` 가드가 보정 블록 전체를 건너뛴다. 예측 재생한 그대로 자유 재생된다.
 - 보정이 걸리는 건 **Simulated Proxy뿐**이고 임계값은 0.1초(`MONTAGE_REP_POS_ERR_THRESH`). 첫 복제 수신 때 서버 위치로 맞춘 뒤에는 양쪽이 같은 속도로 진행하므로 **오차가 누적되지 않는다.** 하드 스냅(`Montage_SetPosition`)이 실제로 터지는 건 지터·패킷 손실·프레임 히칭으로 100ms 이상 어긋날 때다.
 
+**그럼 처음에는 왜 끊겨 보였나 — `PlayerState` 복제 주기 때문 (2026-12-22 엔진 코드 추적 + 재현).** 처음 증상은 "자기 캐릭터는 정상인데 시뮬 프록시만 끊긴다"였다.
+
+1. **동기화 주체는 태스크가 아니라 ASC다.** `PlayMontageAndWait`는 `ASC->PlayMontage()`를 부를 뿐이고, 위치·재생 속도는 ASC의 복제 속성 `RepAnimMontageInfo`로 나간다. 속성이므로 **소유 액터의 갱신 주기**를 탄다 → [Multiplayer.md](../Conventions/Multiplayer.md) "복제 갱신 주기".
+2. **엔진의 즉시 송출은 소유 액터에 걸리지 않는다.** 몽타주 시작·정지 때 `AnimMontage_UpdateReplicatedData()`가 부르는 `ForceNetUpdate()`의 대상은 `AvatarActor`(폰)뿐이다. 플레이어 ASC는 `PlayerState` 소유라, 당시 기본값 1Hz에서는 최대 1초 정도 늦게 도착할 수 있었다.
+3. **늦게 받으면 중간부터 재생된다.** 프록시는 그제야 몽타주를 시작하고, 같은 `OnRep_ReplicatedAnimMontage()` 안에서 서버 위치와 0.1초 넘게 차이 나므로 곧바로 `Montage_SetPosition`으로 건너뛴다. 앞부분이 통째로 빠져 끊겨 보인다.
+
+- **엔진 업그레이드 효과가 아니다.** 5.8에서도 1Hz로 되돌리면 다시 끊긴다(아래 재현). 위 임계값·위치 보정·`AvatarActor` 송출, `APlayerState`의 1Hz 기본값은 5.5와 5.8이 같다. 처음 선택(2026-06, 5.5)과 재테스트 사이에 이 동작에 영향을 준 변경은 `ACBPlayerState`의 30Hz 상향(2026-08-29)이다.
+- **AI는 처음부터 해당 없다.** ASC가 캐릭터 소유라 소유 액터와 아바타가 같고 기본 주기도 100Hz다.
+- **재현으로 확인했다 (2026-12-22, UE 5.8, 리슨 서버).** `ACBPlayerState`의 주기를 1로 되돌리고 플레이어 공격의 재생을 `PlayMontageAndWait`, 정지를 `CurrentMontageStop()`으로 잠시 바꾸자, 클라 화면에서 호스트 캐릭터가 처음처럼 끊겼다. 30Hz에서 끊기지 않는다는 근거는 위 2026-09-02 재테스트다 — 같은 실험 코드로 1Hz와 30Hz를 나란히 비교하지는 않았다.
+  - 다시 볼 때는 빌드 없이 콘솔로 주기를 바꿀 수 있다: `set CBPlayerState NetUpdateFrequency 30`. `Log LogAbilitySystem Verbose`를 켜면 위치를 건너뛸 때마다 `Setting Position of ...`가 찍힌다.
+
 **"어빌리티가 Simulated Proxy에서 실행되지 않는다"도 큐의 단독 근거는 아니다.** ASC의 `RepAnimMontageInfo`가 복제되므로 어빌리티 실행 없이도 시뮬 프록시에서 몽타주는 재생된다.
 
 ### 그럼에도 큐를 유지하는 이유

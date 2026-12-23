@@ -18,6 +18,14 @@
 
 ---
 
+## 💻 C++ 소스 코드
+
+[![C++ 소스 코드](https://img.shields.io/badge/C%2B%2B-소스_코드_폴더_열기-00599C?style=for-the-badge&logo=cplusplus&logoColor=white&labelColor=111111)](Source/ChainBurst)
+
+캐릭터와 어빌리티처럼 게임의 중심이 되는 클래스부터 보시는 것을 추천합니다. 맨 아래 [주요 클래스 소스 코드](#main-classes)에 역할별로 정리했습니다. 사례에 있는 `C++ 코드` 버튼을 누르면 해당 코드가 바로 열립니다.
+
+---
+
 ## 📒 개발 문서 (노션)
 
 [![Notion](https://img.shields.io/badge/Notion-Project_CB_개발_문서-000000?style=for-the-badge&logo=notion&logoColor=white)](https://sprout-whitefish-298.notion.site/project-cb?source=copy_link)
@@ -80,6 +88,7 @@
 ### 1. 상속만으로 확장하다가 생긴 문제점
 
 [![설계 문서: ActionFragment.md](https://img.shields.io/badge/설계_문서-ActionFragment.md-6B7280?style=for-the-badge&logo=markdown&logoColor=white&labelColor=111111)](Docs/Tech/Gameplay/ActionFragment.md)
+[![C++ 코드: 공격 조각 조립](https://img.shields.io/badge/C%2B%2B_코드-공격_조각_조립-111111?style=for-the-badge&logo=cplusplus&logoColor=white&labelColor=00599C)](https://github.com/doyphy/chain-burst/blob/v0.24.3/Source/ChainBurst/Private/AbilitySystem/Abilities/Combat/CBAIAttackAbility.cpp#L66-L77)
 
 **처음 설계: 공통 기능을 묶고 상속으로 확장**
 
@@ -140,6 +149,7 @@ Projectile->Start(GetBlackboardTarget());  // 투사체 공격 기능 (이벤트
 [![디버깅 기록: 빠른 공격 통과](https://img.shields.io/badge/디버깅_기록-빠른_공격_통과-111111?style=for-the-badge&logo=notion&logoColor=white&labelColor=FF0000)](https://sprout-whitefish-298.notion.site/v1-2_-3792a74e9c6f807e97a3e9c42c4720f2?pvs=143)
 [![디버깅 기록: 키 작은 적 판정](https://img.shields.io/badge/디버깅_기록-키_작은_적_판정-111111?style=for-the-badge&logo=notion&logoColor=white&labelColor=FF0000)](https://sprout-whitefish-298.notion.site/v2-2-3e22a74e9c6f80ffa937e07434acb614)
 [![설계 문서: Combat.md](https://img.shields.io/badge/설계_문서-Combat.md-6B7280?style=for-the-badge&logo=markdown&logoColor=white&labelColor=111111)](Docs/Tech/Gameplay/Combat.md)
+[![C++ 코드: 무기 판정](https://img.shields.io/badge/C%2B%2B_코드-무기_판정-111111?style=for-the-badge&logo=cplusplus&logoColor=white&labelColor=00599C)](https://github.com/doyphy/chain-burst/blob/v0.24.3/Source/ChainBurst/Private/Components/Combat/CBCombatComponent.cpp#L303-L460)
 
 **처음 설계: 매 프레임 칼날을 검사**
 
@@ -191,6 +201,7 @@ CapsuleTraceMulti(TraceStart, TraceEnd, TraceRadius, BandHalfHeight, ...);
 ### 3. 서버에서만 히트를 판정할 때 생기는 문제
 
 [![설계 문서: Combat.md](https://img.shields.io/badge/설계_문서-Combat.md-6B7280?style=for-the-badge&logo=markdown&logoColor=white&labelColor=111111)](Docs/Tech/Gameplay/Combat.md)
+[![C++ 코드: 서버 검증](https://img.shields.io/badge/C%2B%2B_코드-서버_검증-111111?style=for-the-badge&logo=cplusplus&logoColor=white&labelColor=00599C)](https://github.com/doyphy/chain-burst/blob/v0.24.3/Source/ChainBurst/Private/Components/Combat/CBCombatComponent.cpp#L716-L791)
 
 **고민: 히트를 서버에서 감지할까, 로컬에서 감지할까**
 
@@ -245,6 +256,7 @@ ValidatedHandle.Add(new FGameplayAbilityTargetData_SingleTargetHit(*HitResult));
 
 [![디버깅 기록: 전체 과정 보기](https://img.shields.io/badge/디버깅_기록-전체_과정_보기-111111?style=for-the-badge&logo=notion&logoColor=white&labelColor=FF0000)](https://sprout-whitefish-298.notion.site/3c42a74e9c6f80dabefefbf3b84ab0fa?pvs=143)
 [![설계 문서: Montage.md](https://img.shields.io/badge/설계_문서-Montage.md-6B7280?style=for-the-badge&logo=markdown&logoColor=white&labelColor=111111)](Docs/Tech/Gameplay/Montage.md)
+[![C++ 코드: 몽타주 재생 큐](https://img.shields.io/badge/C%2B%2B_코드-몽타주_재생_큐-111111?style=for-the-badge&logo=cplusplus&logoColor=white&labelColor=00599C)](https://github.com/doyphy/chain-burst/blob/v0.24.3/Source/ChainBurst/Private/GameplayCues/CBGCN_PlayAction.cpp#L10-L61)
 
 **처음 선택: 편한 기본 기능 대신 `GameplayCue`**
 
@@ -319,6 +331,7 @@ ValidatedHandle.Add(new FGameplayAbilityTargetData_SingleTargetHit(*HitResult));
 
 [![디버깅 기록: 전체 과정 보기](https://img.shields.io/badge/디버깅_기록-전체_과정_보기-111111?style=for-the-badge&logo=notion&logoColor=white&labelColor=FF0000)](https://sprout-whitefish-298.notion.site/3ca2a74e9c6f800c99d7e2ca11afb3b9?pvs=143)
 [![설계 문서: Multiplayer.md](https://img.shields.io/badge/설계_문서-Multiplayer.md-6B7280?style=for-the-badge&logo=markdown&logoColor=white&labelColor=111111)](Docs/Tech/Conventions/Multiplayer.md)
+[![C++ 코드: 복제 주기 설정](https://img.shields.io/badge/C%2B%2B_코드-복제_주기_설정-111111?style=for-the-badge&logo=cplusplus&logoColor=white&labelColor=00599C)](https://github.com/doyphy/chain-burst/blob/v0.24.3/Source/ChainBurst/Private/PlayerState/CBPlayerState.cpp#L13-L19)
 
 **처음 선택: 자세 동기화를 상태 태그에 맡기기**
 
@@ -373,6 +386,7 @@ ValidatedHandle.Add(new FGameplayAbilityTargetData_SingleTargetHit(*HitResult));
 
 [![디버깅 기록: 전체 과정 보기](https://img.shields.io/badge/디버깅_기록-전체_과정_보기-111111?style=for-the-badge&logo=notion&logoColor=white&labelColor=FF0000)](https://sprout-whitefish-298.notion.site/3902a74e9c6f80d2b8c1eb5027a39905?pvs=143)
 [![설계 문서: Montage.md](https://img.shields.io/badge/설계_문서-Montage.md-6B7280?style=for-the-badge&logo=markdown&logoColor=white&labelColor=111111)](Docs/Tech/Gameplay/Montage.md)
+[![C++ 코드: 블렌드 시간 계산](https://img.shields.io/badge/C%2B%2B_코드-블렌드_시간_계산-111111?style=for-the-badge&logo=cplusplus&logoColor=white&labelColor=00599C)](https://github.com/doyphy/chain-burst/blob/v0.24.3/Source/ChainBurst/Private/AnimInstances/CBCharacterAnimInstance.cpp#L162-L198)
 
 **문제: 공격이 빨라질수록 판정 범위가 줄어듦**
 
@@ -442,6 +456,7 @@ Montage_PlayWithBlendIn(Montage, BlendInArgs, PlayRate);
 
 [![디버깅 기록: 전체 과정 보기](https://img.shields.io/badge/디버깅_기록-전체_과정_보기-111111?style=for-the-badge&logo=notion&logoColor=white&labelColor=FF0000)](https://sprout-whitefish-298.notion.site/3ca2a74e9c6f804b9f02dd80c6c56b11?pvs=143)
 [![설계 문서: Session.md](https://img.shields.io/badge/설계_문서-Session.md-6B7280?style=for-the-badge&logo=markdown&logoColor=white&labelColor=111111)](Docs/Tech/Flow/Session.md)
+[![C++ 코드: 온라인 서비스 재생성](https://img.shields.io/badge/C%2B%2B_코드-온라인_서비스_재생성-111111?style=for-the-badge&logo=cplusplus&logoColor=white&labelColor=00599C)](https://github.com/doyphy/chain-burst/blob/v0.24.3/Source/ChainBurst/Private/Core/CBSessionSubsystem.cpp#L177-L209)
 
 **문제: 이미 닫은 방이 다시 검색됨**
 
@@ -688,3 +703,102 @@ PSO는 셰이더와 그리기 설정을 GPU용으로 묶은 것으로, 처음 �
 문서별 설명은 [CLAUDE.md](CLAUDE.md)에 있습니다.
 
 </details>
+
+---
+
+<a id="main-classes"></a>
+
+## 📁 주요 클래스 소스 코드
+
+게임의 중심이 되는 클래스를 역할별로 정리했습니다. 헤더는 `Public`, 구현은 `Private` 폴더에 있고, `└`는 위 클래스를 상속했다는 뜻입니다.
+
+### 캐릭터
+
+| 클래스 | 역할 | 헤더 | 구현 |
+|---|---|:---:|:---:|
+| `ACBBaseCharacter` | 모든 캐릭터의 부모. 초기화 상태와 준비 완료 신호, 공통 컴포넌트 관리 | [.h](Source/ChainBurst/Public/Characters/CBBaseCharacter.h) | [.cpp](Source/ChainBurst/Private/Characters/CBBaseCharacter.cpp) |
+| └&nbsp;`ACBChaserCharacter` | 플레이어 캐릭터. 입력, 카메라, 회전, 의상 컴포넌트를 더함 | [.h](Source/ChainBurst/Public/Characters/CBChaserCharacter.h) | [.cpp](Source/ChainBurst/Private/Characters/CBChaserCharacter.cpp) |
+| └&nbsp;`ACBAICharacter` | AI의 공통 부모. AI 초기화와 사망 처리 | [.h](Source/ChainBurst/Public/Characters/CBAICharacter.h) | [.cpp](Source/ChainBurst/Private/Characters/CBAICharacter.cpp) |
+| &nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;`ACBOutlawCharacter` | 보스와 엘리트 몬스터 | [.h](Source/ChainBurst/Public/Characters/CBOutlawCharacter.h) | [.cpp](Source/ChainBurst/Private/Characters/CBOutlawCharacter.cpp) |
+| &nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;`ACBRogueCharacter` | 일반 몬스터. 최소한의 구성만 가짐 | [.h](Source/ChainBurst/Public/Characters/CBRogueCharacter.h) | [.cpp](Source/ChainBurst/Private/Characters/CBRogueCharacter.cpp) |
+
+구조 설명: [캐릭터 아키텍처](Docs/SubReadme/01-character-architecture.md)
+
+### 어빌리티
+
+| 클래스 | 역할 | 헤더 | 구현 |
+|---|---|:---:|:---:|
+| `UCBGameplayAbility` | 모든 어빌리티의 부모. 발동 조건 같은 공통 규칙만 가짐 | [.h](Source/ChainBurst/Public/AbilitySystem/Abilities/CBGameplayAbility.h) | [.cpp](Source/ChainBurst/Private/AbilitySystem/Abilities/CBGameplayAbility.cpp) |
+| └&nbsp;`UCBActionAbility` | 몽타주를 쓰는 어빌리티의 부모. 재생과 정지를 모든 화면에 동기화 | [.h](Source/ChainBurst/Public/AbilitySystem/Abilities/CBActionAbility.h) | [.cpp](Source/ChainBurst/Private/AbilitySystem/Abilities/CBActionAbility.cpp) |
+| &nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;`UCBInputActionAbility` | 입력으로 발동. 콤보처럼 이어지는 입력 처리 | [.h](Source/ChainBurst/Public/AbilitySystem/Abilities/CBInputActionAbility.h) | [.cpp](Source/ChainBurst/Private/AbilitySystem/Abilities/CBInputActionAbility.cpp) |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;`UCBChaserAttackAbility` | 플레이어 공격 | [.h](Source/ChainBurst/Public/AbilitySystem/Abilities/Combat/CBChaserAttackAbility.h) | [.cpp](Source/ChainBurst/Private/AbilitySystem/Abilities/Combat/CBChaserAttackAbility.cpp) |
+| &nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;`UCBEventActionAbility` | 피격, 사망처럼 이벤트를 받아 자동으로 발동 | [.h](Source/ChainBurst/Public/AbilitySystem/Abilities/CBEventActionAbility.h) | [.cpp](Source/ChainBurst/Private/AbilitySystem/Abilities/CBEventActionAbility.cpp) |
+| &nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;`UCBAIAttackAbility` | AI 공격. 아래 공격 조각 세 개를 조립해 사용 | [.h](Source/ChainBurst/Public/AbilitySystem/Abilities/Combat/CBAIAttackAbility.h) | [.cpp](Source/ChainBurst/Private/AbilitySystem/Abilities/Combat/CBAIAttackAbility.cpp) |
+
+**어빌리티가 가져다 쓰는 공격 조각** (상속하지 않고 멤버로 소유)
+
+| 클래스 | 역할 | 헤더 | 구현 |
+|---|---|:---:|:---:|
+| `UCBFragment_WeaponTrace` | 무기가 지나간 자리를 검사하는 근접 공격 | [.h](Source/ChainBurst/Public/AbilitySystem/Abilities/Fragments/CBFragment_WeaponTrace.h) | [.cpp](Source/ChainBurst/Private/AbilitySystem/Abilities/Fragments/CBFragment_WeaponTrace.cpp) |
+| `UCBFragment_AreaAttack` | 지정한 범위 안의 적을 모두 맞히는 범위 공격 | [.h](Source/ChainBurst/Public/AbilitySystem/Abilities/Fragments/CBFragment_AreaAttack.h) | [.cpp](Source/ChainBurst/Private/AbilitySystem/Abilities/Fragments/CBFragment_AreaAttack.cpp) |
+| `UCBFragment_Projectile` | 타겟을 조준해 투사체를 발사 | [.h](Source/ChainBurst/Public/AbilitySystem/Abilities/Fragments/CBFragment_Projectile.h) | [.cpp](Source/ChainBurst/Private/AbilitySystem/Abilities/Fragments/CBFragment_Projectile.cpp) |
+
+구조 설명: [어빌리티 아키텍처](Docs/SubReadme/02-ability-architecture.md) · 나머지 어빌리티: [Abilities 폴더](Source/ChainBurst/Private/AbilitySystem/Abilities)
+
+### 이동
+
+입력, 속도, 회전, 애니메이션을 서로 다른 클래스가 맡습니다. 걷기, 달리기, 질주 상태(개이트)는 태그 하나로 공유해서, 가속을 맡은 클래스와 회전을 맡은 클래스가 서로를 참조하지 않습니다. 상태별 수치는 데이터에 모아 코드를 고치지 않고 조정합니다.
+
+<img src="Docs/img/Locomotion/로코모션구조.png" width="750">
+
+| 클래스 | 역할 | 헤더 | 구현 |
+|---|---|:---:|:---:|
+| `UCBInputManagerComponent` | **입력**: 이동 입력을 처리하고 급반전을 감지 | [.h](Source/ChainBurst/Public/Components/Input/CBInputManagerComponent.h) | [.cpp](Source/ChainBurst/Private/Components/Input/CBInputManagerComponent.cpp) |
+| `UCBGAChangeSpeed` | **속도**: 걷기와 질주. 속도와 상태 태그를 함께 적용 | [.h](Source/ChainBurst/Public/AbilitySystem/Abilities/Movement/CBGAChangeSpeed.h) | [.cpp](Source/ChainBurst/Private/AbilitySystem/Abilities/Movement/CBGAChangeSpeed.cpp) |
+| `UCBGADash` | **대시**: 누른 방향을 서버로 보내 같은 방향으로 이동 | [.h](Source/ChainBurst/Public/AbilitySystem/Abilities/Movement/CBGADash.h) | [.cpp](Source/ChainBurst/Private/AbilitySystem/Abilities/Movement/CBGADash.cpp) |
+| `UCBLocomotionProcessor` | **가속과 감속**: 상태에 맞는 값을 적용하고 정지, 공중 상태를 표시 | [.h](Source/ChainBurst/Public/Components/Movement/CBLocomotionProcessor.h) | [.cpp](Source/ChainBurst/Private/Components/Movement/CBLocomotionProcessor.cpp) |
+| `UCBCharacterRotationComponent` | **회전**: 상태에 따라 카메라나 이동 방향을 바라봄 | [.h](Source/ChainBurst/Public/Components/Movement/CBCharacterRotationComponent.h) | [.cpp](Source/ChainBurst/Private/Components/Movement/CBCharacterRotationComponent.cpp) |
+| `UCBCharacterAnimInstance` | **애니메이션**: 상태를 읽어 출발과 정지를 판정 | [.h](Source/ChainBurst/Public/AnimInstances/CBCharacterAnimInstance.h) | [.cpp](Source/ChainBurst/Private/AnimInstances/CBCharacterAnimInstance.cpp) |
+| `UCBCharacterMovementData` | **데이터**: 상태별 속도, 가속, 회전 값을 한곳에 모음 | [.h](Source/ChainBurst/Public/DataAssets/Movement/CBCharacterMovementData.h) | [.cpp](Source/ChainBurst/Private/DataAssets/Movement/CBCharacterMovementData.cpp) |
+
+구조 설명: [이동 시스템](Docs/SubReadme/04-locomotion-system.md) · [입력 시스템](Docs/SubReadme/05-input-system.md)
+
+### 전투
+
+| 클래스 | 역할 | 헤더 | 구현 |
+|---|---|:---:|:---:|
+| `UCBCombatComponent` | 무기 장착, 무기 판정, 서버의 적중 검증 | [.h](Source/ChainBurst/Public/Components/Combat/CBCombatComponent.h) | [.cpp](Source/ChainBurst/Private/Components/Combat/CBCombatComponent.cpp) |
+| `ACBBaseWeapon` | 모든 무기의 부모. 소켓 부착과 판정에 쓸 위치 제공 | [.h](Source/ChainBurst/Public/Items/Weapons/CBBaseWeapon.h) | [.cpp](Source/ChainBurst/Private/Items/Weapons/CBBaseWeapon.cpp) |
+| └&nbsp;`ACBBodyWeapon` | 발톱이나 이빨로 공격하는 맨손 몬스터의 무기 | [.h](Source/ChainBurst/Public/Items/Weapons/CBBodyWeapon.h) | [.cpp](Source/ChainBurst/Private/Items/Weapons/CBBodyWeapon.cpp) |
+| `ACBProjectile` | 투사체. 비행은 컴퓨터마다 계산하고, 명중은 서버가 판정 | [.h](Source/ChainBurst/Public/Items/Projectiles/CBProjectile.h) | [.cpp](Source/ChainBurst/Private/Items/Projectiles/CBProjectile.cpp) |
+| `UCBRootMotionModifier_ConstantSpeedWarp` | 돌진 이동. 시작할 때 정한 방향으로 일정하게 직진 | [.h](Source/ChainBurst/Public/MotionWarping/CBRootMotionModifier_ConstantSpeedWarp.h) | [.cpp](Source/ChainBurst/Private/MotionWarping/CBRootMotionModifier_ConstantSpeedWarp.cpp) |
+
+구조 설명: [전투 시스템](Docs/SubReadme/06-combat-system.md)
+
+### 온라인
+
+| 클래스 | 역할 | 헤더 | 구현 |
+|---|---|:---:|:---:|
+| `UCBAuthSubsystem` | 온라인 로그인. EOS C SDK 호출과 콜백 처리 | [.h](Source/ChainBurst/Public/Core/CBAuthSubsystem.h) | [.cpp](Source/ChainBurst/Private/Core/CBAuthSubsystem.cpp) |
+| `UCBSessionSubsystem` | 방 생성, 검색, 참가와 접속 실패 처리 | [.h](Source/ChainBurst/Public/Core/CBSessionSubsystem.h) | [.cpp](Source/ChainBurst/Private/Core/CBSessionSubsystem.cpp) |
+| `ACBPlayerState` | 플레이어의 어빌리티 시스템을 소유. 고른 캐릭터와 의상을 다음 레벨로 넘김 | [.h](Source/ChainBurst/Public/PlayerState/CBPlayerState.h) | [.cpp](Source/ChainBurst/Private/PlayerState/CBPlayerState.cpp) |
+
+구조 설명: [멀티플레이 구조](Docs/SubReadme/07-multiplayer-architecture.md) · [접속과 세션](Docs/Tech/Flow/Session.md)
+
+### AI와 게임 진행
+
+| 클래스 | 역할 | 헤더 | 구현 |
+|---|---|:---:|:---:|
+| `ACBAIController` | 적을 감지하고 점수를 매겨 타겟을 선택 | [.h](Source/ChainBurst/Public/Controllers/CBAIController.h) | [.cpp](Source/ChainBurst/Private/Controllers/CBAIController.cpp) |
+| └&nbsp;`ACBOutlawController` | 보스 전용 타겟 규칙. 한 타겟에 집중하다가 조건이 맞으면 교체 | [.h](Source/ChainBurst/Public/Controllers/CBOutlawController.h) | [.cpp](Source/ChainBurst/Private/Controllers/CBOutlawController.cpp) |
+| `ACBBossArena` | 보스 구역. 대기, 카운트다운, 전투, 클리어 단계를 서버에서 관리 | [.h](Source/ChainBurst/Public/Spawn/CBBossArena.h) | [.cpp](Source/ChainBurst/Private/Spawn/CBBossArena.cpp) |
+
+구조 설명: [AI 전투](Docs/SubReadme/08-AI-combat.md) · [보스 구역](Docs/Tech/Gameplay/BossArena.md)
+
+### 그 외 눈여겨볼 코드
+
+| 코드 | 볼 만한 점 |
+|---|---|
+| [C SDK 콜백 처리](https://github.com/doyphy/chain-burst/blob/v0.24.3/Source/ChainBurst/Private/Core/CBAuthSubsystem.cpp#L172-L268) | 응답 전에 객체가 사라져도 안전하도록 약참조와 `TUniquePtr`로 수명 관리 |
+| [클라이언트가 보낸 데이터 검증](https://github.com/doyphy/chain-burst/blob/v0.24.3/Source/ChainBurst/Private/Components/Combat/CBCombatComponent.cpp#L716-L791) | 받은 값을 믿지 않고 서버가 진영과 거리를 다시 확인 |
+| [늦게 온 비동기 결과 버리기](https://github.com/doyphy/chain-burst/blob/v0.24.3/Source/ChainBurst/Private/Components/Mesh/CBModularMeshComponent.cpp#L216-L292) | 로드가 끝나는 순서가 뒤집혀도 마지막 요청만 적용 |
